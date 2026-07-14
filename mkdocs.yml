@@ -1,0 +1,98 @@
+site_name: ads-transparency-client
+site_description: Unofficial Python client (sync + async) for the Google Ads Transparency Center.
+site_url: https://danielce.github.io/ads-transparency-client/
+repo_url: https://github.com/danielce/ads-transparency-client
+repo_name: danielce/ads-transparency-client
+edit_uri: edit/main/docs/
+
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.tabs
+    - navigation.indexes
+    - navigation.top
+    - toc.follow
+    - content.code.copy
+    - content.code.annotate
+    - content.action.edit
+    - search.suggest
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light
+  font:
+    text: Inter
+    code: JetBrains Mono
+  icon:
+    repo: fontawesome/brands/github
+
+nav:
+  - Home: index.md
+  - Quickstart: quickstart.md
+  - Guides:
+      - Regions: guides/regions.md
+      - Pagination: guides/pagination.md
+      - Proxies & HTTP/2: guides/proxies.md
+      - Async usage: guides/async.md
+  - API reference: api-reference.md
+  - Troubleshooting: troubleshooting.md
+  - Maintenance: maintenance.md
+  - Changelog: https://github.com/danielce/ads-transparency-client/blob/main/CHANGELOG.md
+
+plugins:
+  - search
+  - autorefs
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: google
+            show_source: false
+            show_root_heading: true
+            show_signature_annotations: true
+            separate_signature: true
+            show_symbol_type_heading: true
+            show_symbol_type_toc: true
+            members_order: source
+            heading_level: 2
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/danielce/ads-transparency-client
+    - icon: fontawesome/brands/python
+      link: https://pypi.org/project/ads-transparency-client/
+
+copyright: Copyright &copy; 2026 Daniel Cichowski
